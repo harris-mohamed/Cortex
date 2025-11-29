@@ -1,0 +1,78 @@
+# Model Configuration
+# This file allows switching between different embedding and LLM providers
+
+embeddings:
+  # Primary embedding model
+  provider: "openai"  # options: openai, sentence_transformers
+
+  openai:
+    model: "text-embedding-3-large"
+    dimensions: 3072
+
+  sentence_transformers:
+    model: "BAAI/bge-large-en-v1.5"
+    dimensions: 1024
+
+llm:
+  # Primary LLM for generation
+  provider: "anthropic"  # options: anthropic, openai, ollama, groq
+
+  anthropic:
+    model: "claude-sonnet-4-5-20250929"
+    max_tokens: 4096
+    temperature: 0.7
+
+  openai:
+    model: "gpt-4-turbo-preview"
+    max_tokens: 4096
+    temperature: 0.7
+
+  ollama:
+    model: "llama3.1:70b"
+    base_url: "http://localhost:11434"
+
+  groq:
+    model: "llama-3.1-70b-versatile"
+
+reranking:
+  enabled: true
+  provider: "cohere"  # options: cohere, cross_encoder
+  top_k: 10  # Number of chunks to rerank
+
+  cohere:
+    model: "rerank-english-v3.0"
+
+  cross_encoder:
+    model: "cross-encoder/ms-marco-MiniLM-L-12-v2"
+
+retrieval:
+  # Hybrid search configuration
+  dense:
+    enabled: true
+    top_k: 20
+
+  sparse:
+    enabled: true
+    top_k: 20
+
+  fusion:
+    method: "reciprocal_rank_fusion"  # RRF
+    k: 60  # RRF constant
+
+chunking:
+  # Default chunking strategy
+  strategy: "recursive"  # options: recursive, semantic, sliding_window
+
+  recursive:
+    chunk_size: 500
+    chunk_overlap: 50
+    separators: ["\n## ", "\n### ", "\n#### ", "\n\n", "\n", " ", ""]
+
+  semantic:
+    min_chunk_size: 100
+    max_chunk_size: 800
+    similarity_threshold: 0.7
+
+  sliding_window:
+    window_size: 500
+    overlap: 50
