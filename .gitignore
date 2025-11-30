@@ -53,6 +53,8 @@ Thumbs.db
 
 # Jupyter
 .ipynb_checkpoints/
+*.ipynb_backup
+notebooks/.ipynb_checkpoints/
 
 # Testing
 .pytest_cache/
